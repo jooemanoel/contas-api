@@ -25,6 +25,7 @@ Express + Firestore (firebase-admin), publicada na Vercel.
 | POST | `/auth/cadastro` | `{ nome, senha }` → `{ token, usuario }` |
 | POST | `/auth/login` | `{ nome, senha }` → `{ token, usuario }` |
 | GET | `/auth/eu` | confere o token |
+| POST | `/auth/renovar` | troca um token válido por um novo, com a validade inteira (os apps chamam quando faltam menos de 15 dias) |
 | POST | `/auth/senha` | `{ senhaAtual, novaSenha }` → 204 (403 se a atual estiver errada) |
 | GET | `/chave-publica` | chave pública e algoritmo |
 

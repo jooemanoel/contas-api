@@ -120,6 +120,21 @@ describe("tokens e senha", () => {
     assert.equal((await chamar("POST", "/auth/login", { corpo: { nome: "JOAO EMANOEL", senha: "segredo2" } })).status, 200);
   });
 
+  test("renova um token válido de conta existente", async () => {
+    const { token } = (await chamar("POST", "/auth/login", { corpo: { nome: "JOAO EMANOEL", senha: "segredo2" } })).dados;
+    const r = await chamar("POST", "/auth/renovar", { token });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.dados.usuario, { id: "JOAO EMANOEL", nome: "JOAO EMANOEL" });
+    assert.equal(jwt.decode(r.dados.token).sub, "JOAO EMANOEL");
+
+    assert.equal((await chamar("POST", "/auth/renovar")).status, 401);
+    const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+    const sumida = jwt.sign({ nome: "SUMIDA" }, config.chavePrivada, { algorithm: "ES256", subject: "SUMIDA", issuer: "contas-api" });
+    assert.equal((await chamar("POST", "/auth/renovar", { token: sumida })).status, 401);
+    const alheio = jwt.sign({ nome: "X" }, privateKey, { algorithm: "ES256", subject: "JOAO EMANOEL", issuer: "contas-api" });
+    assert.equal((await chamar("POST", "/auth/renovar", { token: alheio })).status, 401);
+  });
+
   test("publica a chave pública", async () => {
     const r = await chamar("GET", "/chave-publica");
     assert.equal(r.dados.algoritmo, "ES256");

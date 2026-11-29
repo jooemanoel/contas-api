@@ -71,6 +71,15 @@ export function rotasAuth({ repo, config }) {
     res.json({ usuario: req.usuario });
   });
 
+  // Troca um token ainda válido por um novo, com a validade inteira. Os apps chamam
+  // quando faltam poucos dias para vencer: quem usa com frequência (inclusive offline,
+  // no mercado) não é mandado para o login. A conta precisa continuar existindo.
+  router.post("/renovar", exigirLogin(config), async (req, res) => {
+    const conta = await repo.buscarConta(req.usuario.id);
+    if (!conta) throw new ErroHttp(401, "Sessão expirada. Faça login novamente");
+    res.json(resposta(conta));
+  });
+
   router.post("/senha", limitar, exigirLogin(config), async (req, res) => {
     const { atual, nova } = validarTrocaDeSenha(req.body);
     const conta = await repo.buscarConta(req.usuario.id);
