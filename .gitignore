@@ -7,3 +7,4 @@ conta-servico*.json
 
 .vercel
 .env*
+!.env.example
