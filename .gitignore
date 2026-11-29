@@ -4,3 +4,6 @@ node_modules/
 # Chave da conta de serviço do Firebase: nunca vai para o repositório.
 *-firebase-adminsdk-*.json
 conta-servico*.json
+
+.vercel
+.env*
