@@ -1,13 +1,13 @@
 # contas-api
 
-Conta única dos apps **Listas**, **Fatura** e **Questões**: cadastro, login e troca de senha.
+Conta única dos apps **Listas**, **Fatura**, **Questões** e **Aulas**: cadastro, login e troca de senha.
 Express + Firestore (firebase-admin), publicada na Vercel.
 
 ## Como funciona
 
 - Login por **nome e senha** (bcrypt, custo 11). O nome é normalizado (`"João Emanoel"` → `JOAO EMANOEL`)
   e é o id da conta: o mesmo id com que cada app já guarda os dados do usuário.
-- O token é um **JWT ES256** (chave assimétrica) com `aud: ["listas", "fatura", "questoes"]` e validade de 30 dias.
+- O token é um **JWT ES256** (chave assimétrica) com `aud: ["listas", "fatura", "questoes", "aulas"]` e validade de 30 dias.
   Só esta API tem a chave **privada**. As APIs dos apps recebem a chave **pública**
   (`CONTAS_CHAVE_PUBLICA`) e conferem a assinatura, o emissor `contas-api` e o próprio nome no `aud`.
   Com a chave pública ninguém cria tokens: se uma API de app vazar, não dá para forjar sessões.

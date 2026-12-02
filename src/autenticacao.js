@@ -1,7 +1,7 @@
 // Senhas (hash com bcrypt) e tokens (JWT assinado com ES256).
 //
 // ES256 é assimétrico: só esta API tem a chave privada e consegue emitir tokens.
-// As APIs dos apps (listas, fatura, questoes) recebem só a chave pública: com ela
+// As APIs dos apps (listas, fatura, questoes, aulas) recebem só a chave pública: com ela
 // conferem a assinatura, mas não conseguem criar um token. Se uma delas vazar,
 // ninguém passa a forjar sessões.
 import bcrypt from "bcryptjs";

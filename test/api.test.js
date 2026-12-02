@@ -55,7 +55,7 @@ describe("cadastro e login", () => {
 
     const dados = jwt.verify(r.dados.token, config.chavePublica, { algorithms: ["ES256"], issuer: "contas-api" });
     assert.equal(dados.sub, "JOAO EMANOEL");
-    assert.deepEqual(dados.aud, ["listas", "fatura", "questoes"]);
+    assert.deepEqual(dados.aud, ["listas", "fatura", "questoes", "aulas"]);
   });
 
   test("cadastro recusa nome repetido, nome de conta antiga, senha curta e corpo inválido", async () => {

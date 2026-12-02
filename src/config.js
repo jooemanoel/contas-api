@@ -3,7 +3,7 @@
 import { createPrivateKey, createPublicKey, generateKeyPairSync } from "node:crypto";
 
 /** Apps que aceitam o token da conta. Cada API confere se o próprio nome está no "aud". */
-export const APPS = ["listas", "fatura", "questoes"];
+export const APPS = ["listas", "fatura", "questoes", "aulas"];
 
 /** Na Vercel e no .env as quebras de linha da chave chegam como "\n" literal. */
 const lerPem = (valor) => valor.replace(/\\n/g, "\n").trim();
